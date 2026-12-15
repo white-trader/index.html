@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INFINITY — Signal Generator</title>
+<style>
+:root{--bg:#071a31;--panel:#101b3a;--line:#17639a;--cyan:#13b8ef;--pink:#ed315b;--blue:#2478db;--muted:#b6c9dd;--white:#eaf4ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px 12px;background:linear-gradient(145deg,#061321,#071f35 55%,#071b2c);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:520px;margin:auto}.card{background:linear-gradient(160deg,rgba(13,34,58,.98),rgba(4,28,45,.98));border:1px solid #14517b;border-radius:15px;padding:16px;box-shadow:0 14px 45px #0007}header{text-align:center;padding:30px 0 28px}.logo{font-size:74px;line-height:1;color:#ff4059;font-weight:800}.brand{font-weight:900;letter-spacing:4px;color:#287bff;margin-top:22px;font-size:27px}.sub{color:#e4eafa;font-size:19px;margin-top:14px}.welcome{font-size:21px;line-height:1.55;text-align:center;color:#e2eafa;margin:30px 0 58px}.market{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.market button,.bigmarket{border:0;padding:14px 7px;border-radius:8px;background:#272443;color:#d9e5f7;font-weight:750;font-size:16px;cursor:pointer}.market button.active,.bigmarket{background:linear-gradient(100deg,#d72a54,#267bd5);color:white}.welcome-buttons{display:grid;gap:18px;max-width:330px;margin:0 auto 100px}.welcome-buttons button{padding:22px 10px;border:0;border-radius:34px;background:linear-gradient(100deg,#d72a54,#267bd5);color:#fff;font-size:21px;font-weight:800;box-shadow:0 10px 24px #0005;cursor:pointer}.links{text-align:center;color:#c2d4e6;font-size:14px;margin:22px 0 8px}.links a{color:#20c4ff;text-decoration:none;font-weight:700}.links span{padding:0 7px}.footnote{text-align:center;color:#d7c5e5;font-size:13px;line-height:1.5}.field{margin-bottom:13px;min-width:0}label{display:block;color:#21c4ff;font-size:14px;font-weight:750;margin:0 0 7px;text-transform:uppercase}select,input{width:100%;background:#10243a;border:1px solid #17619a;color:#eaf4ff;border-radius:9px;padding:13px;font-size:15px;outline:none}select:focus,input:focus{border-color:#22c5ff;box-shadow:0 0 0 2px #13b8ef22}.market-picker{width:100%;text-align:left;background:#10243a;border:1px solid #17619a;color:#b6c9dd;border-radius:9px;padding:13px;font-size:15px;cursor:pointer}.market-picker:after{content:"▾";float:right;color:#20c4ff}.market-picker.open:after{content:"▴"}.search-results{display:grid;gap:6px;max-height:220px;overflow-y:auto;margin-top:7px}.search-result{width:100%;text-align:left;background:#102f50;border:1px solid #1687c2;border-radius:8px;color:#eaf4ff;padding:11px 12px;font-size:14px;font-weight:700;cursor:pointer}.search-result:active{background:#17639a}.no-results{padding:10px 12px;border:1px dashed #52718e;border-radius:8px;color:#b6c9dd;font-size:13px;text-align:center}.assets{display:flex;flex-wrap:wrap;gap:6px;background:#0b1b32;border:1px solid #17619a;border-radius:9px;padding:9px;min-height:44px;margin-bottom:8px}.chip{background:#102f50;border:1px solid #1687c2;border-radius:7px;padding:6px 8px;font-size:12px;display:flex;gap:7px;align-items:center}.chip button{background:none;border:0;color:#b8d7ee;padding:0;font-size:16px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.generate{width:100%;border:0;border-radius:28px;padding:16px;margin:12px 0;background:linear-gradient(100deg,#e52c59,#13b8ef);color:#fff;font-weight:900;letter-spacing:.6px;font-size:16px;cursor:pointer}.generate:disabled{opacity:.65}.result-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px}.result-head strong{color:#19c5ff}.copy{background:#d92e58;color:white;border:0;border-radius:18px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer}.output{background:#061525;border:1px solid #173d5c;border-radius:9px;padding:12px;min-height:80px;max-height:390px;overflow:auto;font:13px/1.8 ui-monospace,monospace;white-space:pre-wrap}.signal-header{color:#eaf4ff;line-height:1.9;padding:2px 0 9px}.signal-title{font-weight:900;color:#20c4ff;font-size:15px}.signal-separator{color:#52718e;line-height:1.5}.signal{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #16334a;padding:7px 0}.signal:last-child{border:0}.call{color:#41e0a0}.put{color:#ff667e}.modal{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:20px;z-index:20}.modal.show{display:flex}.modalbox{width:100%;max-width:440px;background:#20213f;border:1px solid #e23b5e;border-radius:20px;padding:24px;line-height:1.7;box-shadow:0 15px 50px #0009}.modalbox h2{text-align:center;color:#ff5d72;margin:0 0 18px;font-size:23px}.rules{font-size:17px;font-weight:750;font-style:italic;line-height:1.8}.rules .n{color:#ffe34d}.rules .hint{font-style:normal;font-weight:500;margin-top:20px}.modalbox button{width:100%;background:linear-gradient(90deg,#e52c59,#168ee5);border:0;border-radius:28px;padding:15px;color:white;font-weight:850;font-size:17px;cursor:pointer;margin-top:18px}.password-title{color:#287bff!important;font-size:26px!important}.passwordbox input{text-align:left;font-size:17px;padding:16px}.contactline{text-align:center;font-size:15px;margin:18px 0 5px}.contactline a{color:#287bff;text-decoration:none}.error{color:#ff6b80;text-align:center;font-weight:700;min-height:24px;margin-top:9px}.hidden{display:none!important}.disclaimer{font-size:10px;color:#8fa9c5;line-height:1.5;margin-top:10px;text-align:center}
+@media(max-width:380px){body{padding:9px 7px}.card{padding:12px}.grid{gap:0 7px}.welcome{font-size:18px}.logo{font-size:60px}}
+#home{min-height:calc(100svh - 36px);display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(10px,2.2vh,18px)}
+#home header{padding:clamp(8px,1.5vh,14px) 0 0}#home .logo{font-size:clamp(48px,9vh,68px);line-height:1}#home .brand{font-size:clamp(21px,4.5vw,26px);margin-top:clamp(8px,1.8vh,16px)}#home .sub{font-size:clamp(14px,3.5vw,18px);margin-top:8px}#home .welcome{font-size:clamp(15px,3.8vw,19px);line-height:1.4;margin:clamp(10px,2vh,18px) 0 clamp(8px,1.5vh,13px)}#home .welcome-buttons{width:min(100%,330px);gap:clamp(10px,1.5vh,14px);margin:clamp(8px,1.5vh,14px) auto clamp(12px,2vh,18px)}#home .welcome-buttons button{padding:clamp(12px,2.2vh,17px) 10px;font-size:clamp(17px,4vw,20px)}#home .links{margin:8px 0 5px;font-size:clamp(12px,3vw,14px)}#home .footnote{font-size:clamp(11px,2.8vw,13px);line-height:1.35}
+@media(max-height:700px){#home header{padding-top:4px}#home .logo{font-size:44px}#home .brand{margin-top:5px}#home .sub{margin-top:4px}#home .welcome{margin:9px 0;font-size:14px}#home .welcome-buttons{gap:8px;margin:8px auto}#home .welcome-buttons button{padding:10px;font-size:16px}#home .links{margin:5px 0 3px}}
+@media(max-width:380px){#home{padding:9px}#home .welcome{font-size:14px}}
+.logo{display:block;width:142px;height:142px;object-fit:contain;margin:0 auto;border-radius:50%}
+</style></head>
+<body><main class="wrap">
+<section class="card" id="home">
+<header><img class="logo" src="https://i.ibb.co.com/8n704mPg/20261215-012057.png" alt="WT TRADER’S logo"><div class="brand">WHITE TRADER BOT</div><div class="sub">Best Advanced Signal Generation Tool</div></header>
+<div class="welcome">Welcome to the most advanced and user-friendly signal generator.<br>Choose your market below to start:</div>
+<div class="welcome-buttons"><button type="button" id="homeReal" onclick="openApp('Real')">Real Market</button><button type="button" id="homeOtc" onclick="openApp('OTC')">OTC Market</button></div>
+<div class="links"><a href="https://t.me/+fhTEOJq6BC5jMzE1" target="_blank" rel="noopener">TELEGRAM</a><span>|</span><a href="https://market-qx.trade/sign-up/?lid=960660" target="_blank" rel="noopener">QUOTEX</a><span>|</span><a href="https://t.me/wt_sakib01" target="_blank" rel="noopener">CONTACT</a></div>
+<div class="footnote">OTC Market Only for Quotex. Real Market is for All broker.</div>
+</section>
+<section class="card hidden" id="app">
+<div class="market"><button type="button" id="real" onclick="setMarket('Real')">Real Market</button><button type="button" id="otc" onclick="setMarket('OTC')">OTC Market</button></div>
+<div class="field"><label>SELECT ASSET</label><div class="assets" id="chips"></div><input id="assetSearch" type="search" placeholder="Search market..." oninput="refreshOptions()" autocomplete="off" style="margin-bottom:7px"><button type="button" id="marketPicker" class="market-picker" onclick="toggleMarketPicker()">Tap here to select...</button><div id="searchResults" class="search-results hidden" aria-live="polite"></div></div>
+<div class="grid">
+<div class="field"><label>START TIME</label><input id="start" type="time" value="07:15"></div>
+<div class="field"><label>END TIME</label><input id="end" type="time" value="21:00"></div>
+<div class="field"><label>TIMEFRAME</label><select id="tf"><option>M1</option><option>M5</option></select></div>
+<div class="field"><label>DIRECTION</label><select id="direction"><option>CALL &amp; PUT</option><option>CALL only</option><option>PUT only</option></select></div>
+<div class="field"><label>MARTINGALE STEPS</label><select id="mg"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></div>
+<div class="field"><label>ACCURACY %</label><select id="payout"><option>80%</option><option>85%</option><option selected>90%</option><option>95%</option></select></div>
+</div>
+<button class="generate" id="gen" onclick="showRules()">GENERATE NEW SIGNALS</button>
+<div class="result-head"><strong>SIGNAL LIST</strong><button class="copy" onclick="copySignals()">COPY SIGNAL LIST</button></div>
+<div class="output" id="output">Signal list will appear here after generation.</div>
+</section></main>
+<div class="modal" id="rulesModal"><div class="modalbox"><h2>🚫 AVOID THE SIGNAL IF 🚫</h2><div class="rules"><div><span class="n">1)</span> Previous Three opposite color candles</div><div><span class="n">2)</span> Big candle</div><div><span class="n">3)</span> Doji candle</div><div><span class="n">4)</span> Gap openings</div><div><span class="n">5)</span> Payout below 80%</div><div class="hint">💡 Always try to use <b style="color:#ffd34d">Marginal Safety</b></div></div><button onclick="showPassword()">I Understand</button></div></div>
+<div class="modal" id="passwordModal"><div class="modalbox passwordbox"><h2 class="password-title">Enter Password to Generate<br>The Signals</h2><input id="password" type="password" placeholder="Enter password" autocomplete="off"><button onclick="unlock()">Unlock</button><div class="error" id="error"></div><div class="contactline">Contact via <a href="https://t.me/wt_sakib01" target="_blank" rel="noopener">Telegram</a> to get password if you don't have one.</div><div class="links"><a href="https://t.me/+fhTEOJq6BC5jMzE1" target="_blank" rel="noopener">TELEGRAM</a><span>|</span><a href="https://market-qx.trade/sign-up/?lid=960660" target="_blank" rel="noopener">QUOTEX</a></div></div></div>
+<script>
+const otcAssets=['USD/BRL (OTC)','USD/BDT (OTC)','USD/DZD (OTC)','USD/PKR (OTC)','USD/NGN (OTC)','NZD/CAD (OTC)','NZD/CHF (OTC)','GBP/NZD (OTC)','AUD/NZD (OTC)','CAD/CHF (OTC)','AUD/CHF (OTC)','EUR/NZD (OTC)','USD/COP (OTC)','USD/ARS (OTC)','NZD/JPY (OTC)','USD/ZAR (OTC)','USD/MXN (OTC)','USD/EGP (OTC)','USD/PHP (OTC)','USD/INR (OTC)','USD/IDR (OTC)','NZD/USD (OTC)','Dash (OTC)','Solana (OTC)','Trump (OTC)','Zcash (OTC)','Cosmos (OTC)','Bitcoin (OTC)','Avalanche (OTC)','Axie Infinity (OTC)','Ethereum (OTC)','Toncoin (OTC)','Bitcoin Cash (OTC)','Ethereum Classic (OTC)','Binance Coin (OTC)','Polkadot (OTC)','Litecoin (OTC)','Ripple (OTC)','UKBrent (OTC)','USCrude (OTC)','Silver (OTC)','Gold (OTC)'];
+const realAssets=['AUD/JPY','EUR/USD','CAD/JPY','EUR/JPY','USD/JPY','GBP/AUD','EUR/GBP','GBP/USD','AUD/CAD','AUD/USD','GBP/CHF','GBP/CAD','USD/CAD','GBP/JPY','EUR/CHF','EUR/AUD','CHF/JPY','EUR/CAD','USD/CHF'];
+let market='OTC',selected=[],lastText='';
+let autoTime=true, timeSyncTimer=null;
+const dhakaParts=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return {h:+p.find(x=>x.type==='hour').value,m:+p.find(x=>x.type==='minute').value}};
+const pad=n=>String(n).padStart(2,'0');
+const timeString=n=>pad(Math.floor(n/60)%24)+':'+pad(n%60);
+const nowMinutes=()=>{const p=dhakaParts();return p.h*60+p.m};
+function syncTimes(force=false){
+ const s=document.getElementById('start'),e=document.getElementById('end');
+ if(!s||!e)return;
+ const now=nowMinutes(), current=timeString(now);
+ s.min=current;e.min=current;
+ if(autoTime||force){
+   s.value=current;
+   e.value=timeString(now+120);
+ }
+ // If a manually selected time has passed, move it forward to the current time.
+ if(!autoTime){
+   if(mins(s.value)<now){s.value=current;e.value=timeString(now+120)}
+   else if(mins(e.value)<now){e.value=timeString(now+120)}
+ }
+}
+function enableManualTime(){autoTime=false;syncTimes(false)}
+function list(){return market==='OTC'?otcAssets:realAssets}
+window.openApp=function(m){const home=document.getElementById('home'),app=document.getElementById('app');if(!home||!app){alert('Interface load error. Please reopen this file in Chrome.');return}home.style.display='none';app.classList.remove('hidden');app.style.display='block';setMarket(m);autoTime=true;syncTimes(true);if(timeSyncTimer)clearInterval(timeSyncTimer);timeSyncTimer=setInterval(()=>syncTimes(false),1000);window.scrollTo(0,0)};
+function setMarket(m){market=m;selected=[];document.getElementById('real').classList.toggle('active',m==='Real');document.getElementById('otc').classList.toggle('active',m==='OTC');document.getElementById('assetSearch').value='';document.getElementById('searchResults').classList.add('hidden');document.getElementById('marketPicker').classList.remove('open');refresh()}
+function refresh(){document.getElementById('chips').innerHTML=selected.map(x=>`<span class="chip">${x}<button aria-label="remove" onclick="removeAsset('${x}')">×</button></span>`).join('');refreshOptions()}
+function normalizeAsset(v){return v.toUpperCase().replace(/\(OTC\)/g,'').replace(/[^A-Z0-9]/g,'')}
+function toggleMarketPicker(){const r=document.getElementById('searchResults'),b=document.getElementById('marketPicker'),opening=r.classList.contains('hidden');if(opening){document.getElementById('assetSearch').value='';b.classList.add('open');r.classList.remove('hidden');refreshOptions()}else{r.classList.add('hidden');b.classList.remove('open')}}
+function refreshOptions(){const q=normalizeAsset(document.getElementById('assetSearch').value),r=document.getElementById('searchResults'),b=document.getElementById('marketPicker');if(q){r.classList.remove('hidden');b.classList.remove('open')}else if(r.classList.contains('hidden'))return;else b.classList.add('open');const opts=list().filter(x=>!selected.includes(x)&&(!q||normalizeAsset(x).includes(q)));if(!opts.length){r.innerHTML='<div class="no-results">No matching market found</div>';return}r.innerHTML=opts.map(x=>`<button type="button" class="search-result" onclick="addAsset('${x}')">${x}</button>`).join('')}
+function addAsset(v){if(v&&selected.length<12&&!selected.includes(v))selected.push(v);document.getElementById('assetSearch').value='';document.getElementById('searchResults').classList.add('hidden');document.getElementById('marketPicker').classList.remove('open');refresh()}
+function removeAsset(v){selected=selected.filter(x=>x!==v);refresh()}
+function showRules(){syncTimes(false);if(!selected.length){alert('Please select at least one asset.');return}if(mins(document.getElementById('start').value)<nowMinutes()||mins(document.getElementById('end').value)<nowMinutes()){alert('Past time cannot be selected.');syncTimes(false);return}if(mins(document.getElementById('end').value)<=mins(document.getElementById('start').value)){alert('End time must be later than start time.');return}document.getElementById('rulesModal').classList.add('show')}
+function showPassword(){document.getElementById('rulesModal').classList.remove('show');document.getElementById('password').value='';document.getElementById('error').textContent='';document.getElementById('passwordModal').classList.add('show');setTimeout(()=>document.getElementById('password').focus(),100)}
+function unlock(){const p=document.getElementById('password').value;if(p!=='wtsakib01'){document.getElementById('error').textContent='Please enter correct password';if(navigator.vibrate)navigator.vibrate([180,80,180]);return}document.getElementById('passwordModal').classList.remove('show');generate()}
+document.getElementById('homeReal').addEventListener('click',()=>window.openApp('Real'));
+document.getElementById('homeOtc').addEventListener('click',()=>window.openApp('OTC'));
+document.getElementById('real').addEventListener('click',()=>setMarket('Real'));
+document.getElementById('otc').addEventListener('click',()=>setMarket('OTC'));
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+document.getElementById('start').addEventListener('change',()=>{enableManualTime();const s=mins(document.getElementById('start').value),n=nowMinutes();if(s<n){alert('Past time cannot be selected.');syncTimes(true)}});
+document.getElementById('end').addEventListener('change',()=>{enableManualTime();const e=mins(document.getElementById('end').value),n=nowMinutes();if(e<n){alert('Past time cannot be selected.');document.getElementById('end').value=timeString(n+120)}});
+function mins(v){let [h,m]=v.split(':').map(Number);return h*60+m}
+function clock(n){return pad(Math.floor(n/60)%24)+':'+pad(n%60)}
+function dhakaDate(){return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date())}
+function generate(){
+ syncTimes(false);
+ let a=mins(document.getElementById('start').value),b=mins(document.getElementById('end').value);
+ if(a<nowMinutes()||b<nowMinutes()){alert('Past time cannot be selected.');syncTimes(false);return}
+ if(b<=a){alert('End time must be later than start time.');return}
+ if(!selected.length){alert('Please select at least one asset.');return}
+ let btn=document.getElementById('gen');btn.disabled=true;btn.textContent='GENERATING...';
+ setTimeout(()=>{let rows=[],t=a+2+Math.floor(Math.random()*4),previousAsset=null;while(t<b){let asset;if(selected.length===1)asset=selected[0];else{let choices=selected.filter(x=>x!==previousAsset);asset=choices[Math.floor(Math.random()*choices.length)]}let d=document.getElementById('direction').value,dir=d==='CALL only'?'CALL':d==='PUT only'?'PUT':Math.random()>.5?'CALL':'PUT';rows.push({t,asset,dir});previousAsset=asset;t+=[2,3,3,3,3,4,4,4,4,5][Math.floor(Math.random()*10)]}
+ const tf=document.getElementById('tf').value,mg=document.getElementById('mg').value,date=dhakaDate(),displayAsset=x=>x.replace(/ \(OTC\)$/,'-OTC');
+ lastText=rows.map(r=>`${displayAsset(r.asset)} ${clock(r.t)} ${r.dir}`).join('\n');
+ document.getElementById('output').innerHTML=`<div class="signal-header"><div class="signal-title">Infinity Signals - ${date}</div><div>Timeframe: ${tf}</div><div>Martingales: ${mg}</div><div>Timezone: UTC (+06:00)</div><div>Creator: <a href="https://t.me/wt_sakib01" target="_blank" rel="noopener" style="color:#269bff;text-decoration:none;font-weight:800">TELEGRAM ID</a></div><div class="signal-separator">----------------------------------</div></div>`+rows.map(r=>`<div class="signal"><span>${displayAsset(r.asset)} &nbsp; ${clock(r.t)}</span><b class="${r.dir==='CALL'?'call':'put'}">${r.dir} ${r.dir==='CALL'?'▲':'▼'}</b></div>`).join('');
+ btn.disabled=false;btn.textContent='GENERATE NEW SIGNALS';
+ },500)
+}
+function copySignals(){if(!lastText)return alert('Generate signals first.');const fallback=()=>{const ta=document.createElement('textarea');ta.value=lastText;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';ta.style.left='-9999px';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(lastText).then(()=>alert('Signal list copied.')).catch(()=>alert(fallback()?'Signal list copied.':'Please long-press and copy the signal text.'))}else alert(fallback()?'Signal list copied.':'Please long-press and copy the signal text.')}
+</script></body></html>
